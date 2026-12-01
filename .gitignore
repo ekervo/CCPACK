@@ -16,7 +16,6 @@ recovery_file*
 traces.jsonl
 console.jsonl
 
-# Foundry build output and vendored dependencies (run `forge install` to restore lib/)
+# Foundry build output
 contracts/out/
 contracts/cache/
-lib/
