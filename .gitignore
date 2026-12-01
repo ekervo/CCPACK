@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules/
+dist/
+.vite/
+*.log
+
+# secrets and local state: never commit these
+.env
+.env.*
+!.env.example
+.circle/
+recovery_file*
+*.pem
+
+# runtime captures written by the preview
+traces.jsonl
+console.jsonl
+
+# Foundry build output and vendored dependencies (run `forge install` to restore lib/)
+contracts/out/
+contracts/cache/
+lib/

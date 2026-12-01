@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Canton brand palette: obsidian, violet, silver, chartreuse. */
+:root {
+  color-scheme: dark;
+
+  --bg: #07070a;
+  --hero: #261147;
+  --surface: rgba(16, 14, 26, 0.85);
+  --surface-muted: rgba(255, 255, 255, 0.08);
+
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --subtle: #7c879a;
+
+  --border: rgba(212, 212, 224, 0.14);
+  --focus: #d9f95b;
+
+  --accent: #d9f95b;
+  --accent-hover: #c5eb38;
+  --on-accent: #07070a;
+
+  --violet: #7c3aed;
+  --violet-deep: #4c1d95;
+  --silver: #cbd5e1;
+  --silver-deep: #94a3b8;
+
+  --success: #4ade80;
+  --danger: #f87171;
+
+  --rarity-common: #64748b;
+  --rarity-rare: #8b5cf6;
+  --rarity-epic: #a855f7;
+  --rarity-legendary: #d9f95b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', Menlo, monospace;
+}
+
+/* Translucent dark glass panels. */
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-inner {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 212, 224, 0.1);
+}
+
+/* Violet to silver to lime hairline used on hero panels. */
+.spectral-strip {
+  background: linear-gradient(90deg, #4c1d95, #7c3aed, #cbd5e1, #d9f95b);
+}
+
+/* Fine silver/violet wave lines. Decorative only, kept at very low opacity. */
+.wave-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120' fill='none'%3E%3Cpath d='M0 30 C 40 6, 80 54, 160 30 S 280 6, 320 30' stroke='%23CBD5E1' stroke-opacity='0.5' stroke-width='0.7'/%3E%3Cpath d='M0 54 C 40 30, 80 78, 160 54 S 280 30, 320 54' stroke='%237C3AED' stroke-opacity='0.6' stroke-width='0.7'/%3E%3Cpath d='M0 78 C 40 54, 80 102, 160 78 S 280 54, 320 78' stroke='%23CBD5E1' stroke-opacity='0.4' stroke-width='0.7'/%3E%3Cpath d='M0 102 C 40 78, 80 126, 160 102 S 280 78, 320 102' stroke='%237C3AED' stroke-opacity='0.5' stroke-width='0.7'/%3E%3C/svg%3E");
+  background-size: 320px 120px;
+  opacity: 0.09;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+
+.card-scene {
+  perspective: 900px;
+}
+
+.card-flipper {
+  transform-style: preserve-3d;
+}
+
+.card-side {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Primary (lime) buttons get the darker lime on hover. */
+button[style*='background: var(--accent)']:hover:not(:disabled) {
+  background: var(--accent-hover) !important;
+}
+
+input::placeholder {
+  color: var(--subtle);
+}
+
+@keyframes pack-shake {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-2.5deg) translateX(-3px); }
+  40% { transform: rotate(2.5deg) translateX(3px); }
+  60% { transform: rotate(-1.5deg) translateX(-2px); }
+  80% { transform: rotate(1.5deg) translateX(2px); }
+}
+
+.pack-shaking {
+  animation: pack-shake 0.45s ease-in-out infinite;
+}
+
+/* Legendary shine: one diagonal sweep on hover and when the card is revealed. */
+.legendary-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  transform: translateX(-130%);
+}
+
+.legendary-shine:hover::after,
+.legendary-shine.shine-on::after {
+  animation: shine-sweep 1.1s ease-out 1 forwards;
+}
+
+@keyframes shine-sweep {
+  to { transform: translateX(130%); }
+}
+
+/* Graded-slab foil: a static metallic sheen, plus a slow holographic drift on Legendary. */
+.slab-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(298deg, transparent 62%, rgba(255, 255, 255, 0.1) 78%, transparent 92%);
+}
+
+.slab-holo {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(217, 249, 91, 0.45) 32%,
+    rgba(124, 58, 237, 0.45) 48%,
+    rgba(203, 213, 225, 0.5) 62%,
+    transparent 80%
+  );
+  background-size: 260% 100%;
+  animation: holo-shift 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes holo-shift {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

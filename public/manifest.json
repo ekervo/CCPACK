@@ -1,0 +1,9 @@
+{
+  "name": "Canton Pack ($CPACK) — Rip Packs & Collect Rares on Canton",
+  "short_name": "Canton Pack",
+  "description": "Rip card packs, craft up and climb the weekly leaderboard. Buy pack credits with $CC on the Canton Network.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070A",
+  "theme_color": "#07070A"
+}
